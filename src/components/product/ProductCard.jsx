@@ -4,7 +4,9 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { categoryName } from "../../data/products";
 import { useUi } from "../../context/UiContext";
-import { discountPercent, formatPrice } from "../../utils/formatPrice";
+import { formatPrice } from "../../utils/formatPrice";
+import { saleOf } from "../../utils/offer";
+import { useOfferNow } from "../../utils/offerClock";
 import SmartImage from "../common/SmartImage";
 
 export default function ProductCard({ product }) {
@@ -12,7 +14,7 @@ export default function ProductCard({ product }) {
   const saved = wished(product.id);
   const inBag = bagQty(product.id);
   const [added, setAdded] = useState(false);
-  const off = discountPercent(product.price, product.mrp);
+  const sale = saleOf(product.price, useOfferNow());
   const second = product.images[1];
 
   return (
@@ -79,9 +81,12 @@ export default function ProductCard({ product }) {
           <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-charcoal/55">{categoryName(product.category)}</p>
         </div>
         <div className="text-right">
-          <p className="text-sm text-charcoal">{formatPrice(product.price)}</p>
-          {off > 0 ? (
-            <p className="text-xs text-charcoal/45 line-through">{formatPrice(product.mrp)}</p>
+          <p className="text-sm text-charcoal">{formatPrice(sale.price)}</p>
+          {sale.off > 0 ? (
+            <>
+              <p className="text-xs text-charcoal/45 line-through">{formatPrice(sale.mrp)}</p>
+              <p className="text-[10px] uppercase tracking-[0.14em] text-burgundy">{sale.off}% off</p>
+            </>
           ) : null}
         </div>
       </div>

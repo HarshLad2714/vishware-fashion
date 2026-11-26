@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion, useScroll } from "framer-motion";
 import Lenis from "lenis";
 import { UiProvider } from "./context/UiContext";
+import { OfferClock } from "./utils/offerClock";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import SearchModal from "./components/layout/SearchModal";
@@ -69,6 +70,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <UiProvider>
+        <OfferClock>
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-ivory focus:px-3 focus:py-2">
           Skip to content
         </a>
@@ -106,6 +108,7 @@ export default function App() {
           </main>
           <Footer />
         </div>
+        </OfferClock>
       </UiProvider>
     </MotionConfig>
   );

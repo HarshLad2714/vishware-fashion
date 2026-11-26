@@ -5,6 +5,8 @@ import { products } from "../data/products";
 import { hasContactNumber, siteConfig } from "../data/siteConfig";
 import { useUi } from "../context/UiContext";
 import { formatPrice } from "../utils/formatPrice";
+import { saleOf } from "../utils/offer";
+import { useOfferNow } from "../utils/offerClock";
 import { orderText, whatsappHref } from "../utils/whatsapp";
 import Seo from "../components/common/Seo";
 import Button from "../components/common/Button";
@@ -30,6 +32,7 @@ export default function Bag() {
   const [form, setForm] = useState(readDraft);
   const [error, setError] = useState("");
 
+  const now = useOfferNow();
   const lines = useMemo(
     () =>
       bag
@@ -37,7 +40,8 @@ export default function Bag() {
         .filter((item) => item.product),
     [bag]
   );
-  const total = lines.reduce((sum, line) => sum + (line.product.price == null ? 0 : line.product.price * line.qty), 0);
+  const total = lines.reduce((sum, line) => sum + (saleOf(line.product.price, now).price == null ? 0 : saleOf(line.product.price, now).price * line.qty), 0);
+  const offerOn = lines.some((line) => saleOf(line.product.price, now).off > 0);
   const openPrice = lines.some((line) => line.product.price == null);
 
   function setField(key, value) {
@@ -118,7 +122,12 @@ export default function Bag() {
                   <Link to={`/product/${line.product.slug}`} className="font-serif text-2xl text-wine">
                     {line.product.name}
                   </Link>
-                  <p className="mt-1 text-sm text-charcoal/70">{formatPrice(line.product.price)}</p>
+                  <p className="mt-1 text-sm text-charcoal/70">
+                    {formatPrice(saleOf(line.product.price, now).price)}
+                    {saleOf(line.product.price, now).off > 0 ? (
+                      <span className="ml-2 text-xs text-charcoal/45 line-through">{formatPrice(saleOf(line.product.price, now).mrp)}</span>
+                    ) : null}
+                  </p>
                   {line.size || line.color ? (
                     <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-charcoal/55">
                       {[line.size && `Size ${line.size}`, line.color].filter(Boolean).join(" · ")}
@@ -137,7 +146,7 @@ export default function Bag() {
                     </button>
                   </div>
                 </div>
-                <p className="text-sm">{line.product.price == null ? "On request" : formatPrice(line.product.price * line.qty)}</p>
+                <p className="text-sm">{line.product.price == null ? "On request" : formatPrice(saleOf(line.product.price, now).price * line.qty)}</p>
               </li>
             ))}
           </ul>
@@ -165,6 +174,7 @@ export default function Bag() {
               <p className="text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Total</p>
               <div className="text-right">
                 <p className="font-serif text-3xl text-wine">{openPrice && total === 0 ? "On request" : formatPrice(total)}</p>
+                {offerOn ? <p className="mt-1 text-xs uppercase tracking-[0.12em] text-burgundy">10% off · 27 Nov 2026 only</p> : null}
                 <p className="mt-1 text-xs text-charcoal/60">Shipping charges extra. Final delivery charges will be confirmed on WhatsApp.</p>
                 <p className="mt-1 text-xs text-charcoal/60">{siteConfig.shippingNote}</p>
                 {openPrice && total > 0 ? <p className="mt-1 text-xs text-charcoal/60">Plus pieces priced on request.</p> : null}

@@ -3,10 +3,13 @@ import { Link, useNavigate } from "react-router-dom";
 import { X } from "lucide-react";
 import { categoryName, products } from "../../data/products";
 import { formatPrice } from "../../utils/formatPrice";
+import { saleOf } from "../../utils/offer";
+import { useOfferNow } from "../../utils/offerClock";
 import { useUi } from "../../context/UiContext";
 
 export default function SearchModal() {
   const { searchOpen, setSearchOpen } = useUi();
+  const now = useOfferNow();
   const [query, setQuery] = useState("");
   const inputRef = useRef(null);
   const navigate = useNavigate();
@@ -77,7 +80,12 @@ export default function SearchModal() {
                       {categoryName(product.category)}
                     </span>
                   </span>
-                  <span className="text-sm">{formatPrice(product.price)}</span>
+                  <span className="text-right text-sm">
+                    {formatPrice(saleOf(product.price, now).price)}
+                    {saleOf(product.price, now).off > 0 ? (
+                      <span className="mt-1 block text-xs text-charcoal/45 line-through">{formatPrice(product.price)}</span>
+                    ) : null}
+                  </span>
                 </Link>
               </li>
             ))

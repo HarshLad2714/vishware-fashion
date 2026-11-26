@@ -1,5 +1,6 @@
 import { hasContactNumber, siteConfig } from "../data/siteConfig";
 import { formatPrice } from "./formatPrice";
+import { offerActive, saleOf } from "./offer";
 
 export function enquiryText({ product, size, color, name, phone, message }) {
   const origin = typeof window !== "undefined" ? window.location.origin : siteConfig.url;
@@ -9,7 +10,7 @@ export function enquiryText({ product, size, color, name, phone, message }) {
       "I'm interested in:",
       `*${product.name}* (${product.id})`,
       `Size: ${size || "—"} | Color: ${color || "—"}`,
-      `Price: ${formatPrice(product.price)}`,
+      `Price: ${formatPrice(saleOf(product.price).price)}`,
       `Link: ${origin}/product/${product.slug}`,
     ].join("\n");
   }
@@ -26,7 +27,7 @@ export function enquiryText({ product, size, color, name, phone, message }) {
 export function orderText({ name, address, description, lines, total }) {
   const origin = typeof window !== "undefined" ? window.location.origin : siteConfig.url;
   const pieces = lines.map((line, index) => {
-    const unit = line.product.price;
+    const unit = saleOf(line.product.price).price;
     const detail = [line.size && `Size: ${line.size}`, line.color && `Color: ${line.color}`].filter(Boolean).join(" | ");
     const money = unit == null ? "Price on request" : formatPrice(unit * line.qty);
     return [
@@ -58,9 +59,12 @@ export function orderText({ name, address, description, lines, total }) {
     pieces.join("\n\n"),
     "",
     `*Total: ${totalLabel}*`,
+    offerActive() ? "10% off applied. This offer is only for 27 Nov 2026." : null,
     "Shipping charges extra. Final delivery charges will be confirmed on WhatsApp.",
     siteConfig.shippingNote,
-  ].join("\n");
+  ]
+    .filter((line) => line != null)
+    .join("\n");
 }
 
 export function whatsappHref(text) {

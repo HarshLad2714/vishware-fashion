@@ -4,7 +4,9 @@ import { Heart, Phone, Share2 } from "lucide-react";
 import { getProduct, products, categoryName } from "../data/products";
 import { getCategory } from "../data/categories";
 import { siteConfig, telHref } from "../data/siteConfig";
-import { discountPercent, formatPrice } from "../utils/formatPrice";
+import { formatPrice } from "../utils/formatPrice";
+import { saleOf } from "../utils/offer";
+import { useOfferNow } from "../utils/offerClock";
 import { enquiryText, whatsappHref } from "../utils/whatsapp";
 import { useUi } from "../context/UiContext";
 import Seo from "../components/common/Seo";
@@ -18,6 +20,7 @@ import NotFound from "./NotFound";
 export default function ProductDetail() {
   const { slug } = useParams();
   const product = getProduct(slug);
+  const now = useOfferNow();
   const { toggleWish, wished, viewProduct, recent, addToBag, bagQty } = useUi();
   const [size, setSize] = useState("");
   const [slide, setSlide] = useState(0);
@@ -40,7 +43,8 @@ export default function ProductDetail() {
   const color = activeSlide?.color || product.colors[0]?.name || "";
   const galleryImages = slides.map((item) => item.src);
   const category = getCategory(product.category);
-  const off = discountPercent(product.price, product.mrp);
+  const sale = saleOf(product.price, now);
+  const off = sale.off;
   const saved = wished(product.id);
   const wa = whatsappHref(enquiryText({ product, size, color }));
   const sameCategory = products.filter((item) => item.id !== product.id && item.category === product.category);
@@ -64,7 +68,7 @@ export default function ProductDetail() {
     offers: {
       "@type": "Offer",
       priceCurrency: "INR",
-      ...(product.price != null ? { price: product.price } : {}),
+      ...(sale.price != null ? { price: sale.price } : {}),
       availability: "https://schema.org/InStock",
       url: `${siteConfig.url}/product/${product.slug}`,
     },
@@ -117,14 +121,17 @@ export default function ProductDetail() {
           <p className="text-[11px] uppercase tracking-[0.28em] text-burgundy">{category?.name || categoryName(product.category)}</p>
           <h1 className="mt-3 font-serif text-5xl leading-[0.95] text-wine md:text-6xl">{product.name}</h1>
           <div className="mt-5 flex items-end gap-3">
-            <p className="font-serif text-3xl text-charcoal">{formatPrice(product.price)}</p>
+            <p className="font-serif text-3xl text-charcoal">{formatPrice(sale.price)}</p>
             {off > 0 ? (
               <>
-                <p className="text-sm text-charcoal/45 line-through">{formatPrice(product.mrp)}</p>
+                <p className="text-sm text-charcoal/45 line-through">{formatPrice(sale.mrp)}</p>
                 <p className="text-[11px] uppercase tracking-[0.16em] text-burgundy">{off}% off</p>
               </>
             ) : null}
           </div>
+          {off > 0 ? (
+            <p className="mt-2 text-xs uppercase tracking-[0.14em] text-burgundy">27 Nov 2026 only. The offer ends after 24 hours.</p>
+          ) : null}
           <p className="mt-2 max-w-md text-sm leading-relaxed text-charcoal/75">
             {siteConfig.shippingPoints.join(" ")}
           </p>

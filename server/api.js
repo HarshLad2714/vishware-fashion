@@ -1,5 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { products } from "../src/data/products.js";
+import { offerPrice } from "../src/utils/offer.js";
 
 const productIds = new Set(products.map((product) => product.id));
 
@@ -194,7 +195,7 @@ function parseOrder(body) {
     const color = clean(line.color, 40);
     if (size && !product.sizes.includes(size)) return { error: "Unknown size." };
     if (color && !product.colors.some((swatch) => swatch.name === color)) return { error: "Unknown colour." };
-    const unitPrice = product.price == null ? null : product.price;
+    const unitPrice = product.price == null ? null : offerPrice(product.price);
     lines.push({
       productId: product.id,
       name: product.name,
