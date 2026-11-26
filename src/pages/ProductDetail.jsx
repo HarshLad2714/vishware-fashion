@@ -20,7 +20,7 @@ export default function ProductDetail() {
   const product = getProduct(slug);
   const { toggleWish, wished, viewProduct, recent, addToBag, bagQty } = useUi();
   const [size, setSize] = useState("");
-  const [color, setColor] = useState("");
+  const [slide, setSlide] = useState(0);
   const [hint, setHint] = useState("");
   const [copied, setCopied] = useState(false);
   const [bagNote, setBagNote] = useState("");
@@ -28,15 +28,17 @@ export default function ProductDetail() {
   useEffect(() => {
     if (!product) return;
     setSize(product.sizes.length === 1 ? product.sizes[0] : "");
-    setColor(product.colors[0]?.name || "");
+    setSlide(0);
     setHint("");
     viewProduct(product.id);
   }, [product, viewProduct]);
 
   if (!product) return <NotFound />;
 
-  const activeColor = product.colors.find((swatch) => swatch.name === color) || product.colors[0];
-  const galleryImages = activeColor?.images?.length ? activeColor.images : product.images;
+  const slides = product.colors.flatMap((swatch) => swatch.images.map((src) => ({ src, color: swatch.name })));
+  const activeSlide = slides[slide] || slides[0];
+  const color = activeSlide?.color || product.colors[0]?.name || "";
+  const galleryImages = slides.map((item) => item.src);
   const category = getCategory(product.category);
   const off = discountPercent(product.price, product.mrp);
   const saved = wished(product.id);
@@ -110,7 +112,7 @@ export default function ProductDetail() {
       </nav>
 
       <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <Gallery images={galleryImages} name={product.name} />
+        <Gallery images={galleryImages} name={product.name} index={slide} onIndex={setSlide} />
         <div className="lg:sticky lg:top-28">
           <p className="text-[11px] uppercase tracking-[0.28em] text-burgundy">{category?.name || categoryName(product.category)}</p>
           <h1 className="mt-3 font-serif text-5xl leading-[0.95] text-wine md:text-6xl">{product.name}</h1>
@@ -138,7 +140,10 @@ export default function ProductDetail() {
                   type="button"
                   aria-label={swatch.name}
                   aria-pressed={color === swatch.name}
-                  onClick={() => setColor(swatch.name)}
+                  onClick={() => {
+                    const next = slides.findIndex((item) => item.color === swatch.name);
+                    if (next >= 0) setSlide(next);
+                  }}
                   className={`h-9 w-9 rounded-full border ${color === swatch.name ? "border-burgundy ring-2 ring-gold ring-offset-2" : "border-black/10"}`}
                   style={{ background: swatch.hex }}
                 />

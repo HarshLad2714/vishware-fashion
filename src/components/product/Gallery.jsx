@@ -1,31 +1,29 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
-export default function Gallery({ images, name }) {
-  const [index, setIndex] = useState(0);
+export default function Gallery({ images, name, index = 0, onIndex }) {
   const [open, setOpen] = useState(false);
   const startX = useRef(0);
-  const current = images[index] || images[0];
+  const safe = images.length ? ((index % images.length) + images.length) % images.length : 0;
+  const current = images[safe] || images[0];
 
-  const imageKey = images.join("|");
-
-  useEffect(() => {
-    setIndex(0);
-  }, [name, imageKey]);
+  function go(next) {
+    onIndex?.(next);
+  }
 
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (event) => {
       if (event.key === "Escape") setOpen(false);
-      if (event.key === "ArrowRight") setIndex((value) => (value + 1) % images.length);
-      if (event.key === "ArrowLeft") setIndex((value) => (value - 1 + images.length) % images.length);
+      if (event.key === "ArrowRight") go((safe + 1) % images.length);
+      if (event.key === "ArrowLeft") go((safe - 1 + images.length) % images.length);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, images.length]);
+  }, [open, images.length, safe]);
 
   function shift(direction) {
-    setIndex((value) => (value + direction + images.length) % images.length);
+    go((safe + direction + images.length) % images.length);
   }
 
   return (
@@ -62,8 +60,8 @@ export default function Gallery({ images, name }) {
               key={image}
               type="button"
               aria-label={`View image ${imageIndex + 1}`}
-              onClick={() => setIndex(imageIndex)}
-              className={`h-20 w-16 overflow-hidden border ${imageIndex === index ? "border-burgundy" : "border-transparent"}`}
+              onClick={() => go(imageIndex)}
+              className={`h-20 w-16 overflow-hidden border ${imageIndex === safe ? "border-burgundy" : "border-transparent"}`}
             >
               <img src={image} alt="" className="h-full w-full object-contain bg-goldsoft/20" />
             </button>
