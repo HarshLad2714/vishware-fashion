@@ -123,6 +123,9 @@ export default function ProductDetail() {
               </>
             ) : null}
           </div>
+          <p className="mt-2 max-w-md text-sm leading-relaxed text-charcoal/75">
+            {siteConfig.shippingPoints.join(" ")}
+          </p>
           <p className="mt-2 text-xs text-charcoal/60">Enquiry only. We confirm size and delivery on WhatsApp.</p>
           <p className="mt-6 max-w-lg text-sm leading-relaxed text-charcoal/80 md:text-base">{product.description}</p>
 
