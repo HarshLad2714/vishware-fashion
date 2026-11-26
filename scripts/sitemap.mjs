@@ -9,6 +9,7 @@ const paths = [
   "/about",
   "/contact",
   "/bag",
+  "/shipping",
   ...categories.map((category) => `/category/${category.slug}`),
   ...products.map((product) => `/product/${product.slug}`),
 ];

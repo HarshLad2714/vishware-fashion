@@ -4,6 +4,106 @@
 
 export const products = [
   tee({
+    id: "vw-026",
+    name: "Warli Sun Tee",
+    slug: "warli-sun-tee",
+    createdAt: "2026-11-26",
+    description:
+      "Oversized black tee. The chest is a small orange Warli sun with three dancers. The back is a village scene under a tree, with a figured border at the hem. Sizes S to XXL.",
+    colors: [
+      {
+        name: "Black",
+        hex: "#161616",
+        images: [
+          "/images/products/vw-026-1.webp",
+          "/images/products/vw-026-2.webp",
+          "/images/products/vw-026-3.webp",
+          "/images/products/vw-026-4.webp",
+          "/images/products/vw-026-5.webp",
+        ],
+      },
+    ],
+  }),
+  tee({
+    id: "vw-025",
+    name: "Deer Garden Tee",
+    slug: "deer-garden-tee",
+    createdAt: "2026-11-25",
+    description:
+      "Oversized white tee. Red folk deer and a flowering tree sit along the hem, with a vine and a bird at the shoulder. The back is plain. Sizes S to XXL.",
+    colors: [
+      {
+        name: "White",
+        hex: "#F4F1EC",
+        images: [
+          "/images/products/vw-025-1.webp",
+          "/images/products/vw-025-2.webp",
+          "/images/products/vw-025-3.webp",
+        ],
+      },
+    ],
+  }),
+  tee({
+    id: "vw-024",
+    name: "Sleeve Border Tee",
+    slug: "sleeve-border-tee",
+    createdAt: "2026-11-24",
+    description:
+      "Oversized white tee. A woven floral border runs across one sleeve, with two tile patches on the chest and a matching border low on the back. Sizes S to XXL.",
+    colors: [
+      {
+        name: "White",
+        hex: "#F4F1EC",
+        images: [
+          "/images/products/vw-024-1.webp",
+          "/images/products/vw-024-2.webp",
+          "/images/products/vw-024-3.webp",
+          "/images/products/vw-024-4.webp",
+        ],
+      },
+    ],
+  }),
+  tee({
+    id: "vw-023",
+    name: "Lotus Crane Tee",
+    slug: "lotus-crane-tee",
+    createdAt: "2026-11-23",
+    description:
+      "Oversized white tee. A small crane medallion sits on the chest, with a patterned band at the hem. The back is a large crane in a lotus pond. Sizes S to XXL.",
+    colors: [
+      {
+        name: "White",
+        hex: "#F4F1EC",
+        images: [
+          "/images/products/vw-023-1.webp",
+          "/images/products/vw-023-2.webp",
+          "/images/products/vw-023-3.webp",
+          "/images/products/vw-023-4.webp",
+        ],
+      },
+    ],
+  }),
+  tee({
+    id: "vw-022",
+    name: "Blue Butterfly Tee",
+    slug: "blue-butterfly-tee",
+    createdAt: "2026-11-22",
+    description:
+      "Oversized white tee. A vertical print of blue butterflies, a sunflower and small birds runs down the chest, with two birds at the shoulder. The back is plain. Sizes S to XXL.",
+    colors: [
+      {
+        name: "White",
+        hex: "#F4F1EC",
+        images: [
+          "/images/products/vw-022-1.webp",
+          "/images/products/vw-022-2.webp",
+          "/images/products/vw-022-3.webp",
+          "/images/products/vw-022-4.webp",
+        ],
+      },
+    ],
+  }),
+  tee({
     id: "vw-017",
     name: "Always Do Your Best Tee",
     slug: "always-do-your-best-tee",

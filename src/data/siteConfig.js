@@ -24,15 +24,14 @@ export const siteConfig = {
   mapQuery: "Surat, Gujarat",
   hours: "Monday to Saturday, 11:00 – 20:00",
   shippingPoints: [
-    "Packed within 2–3 Days.",
-    "Free delivery Pan-India.",
-    "Dispatches 2–3 Days.",
-    "Worldwide Shipping",
+    "Shipping charges extra.",
+    "Final delivery charges will be confirmed on WhatsApp.",
   ],
-  shippingNote: "Packed within 2–3 days. Free delivery Pan-India. Dispatches in 2–3 days. Worldwide shipping.",
+  shippingNote:
+    "Note: Shipping charges are not included in the product price. Additional delivery charges will apply and will be confirmed via WhatsApp based on your delivery location.",
   // Bag order par user ne dekhay, ane WhatsApp message ni andar pan jaye. Edit kari shakay.
   companyOrderMessage:
-    "Thank you for choosing Vishwear. This order has reached our atelier. We will confirm every piece, the size and delivery on this WhatsApp chat before it is prepared. Packed within 2–3 days. Free delivery Pan-India. Dispatches in 2–3 days. Worldwide shipping. Silhouette tera signature hamara.",
+    "Thank you for choosing Vishwear. This order has reached our atelier. We will confirm every piece, the size and delivery on this WhatsApp chat before it is prepared. Shipping charges extra. Final delivery charges will be confirmed on WhatsApp. Shipping charges are not included in the product price. Additional delivery charges will apply and will be confirmed via WhatsApp based on your delivery location. Silhouette tera signature hamara.",
 };
 
 export function hasContactNumber() {

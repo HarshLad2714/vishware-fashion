@@ -6,6 +6,11 @@ import Button from "../common/Button";
 const lines = ["Silhouette", "tera signature", "hamara"];
 
 const slides = [
+  { src: "/images/products/vw-026-1.webp", alt: "Black oversized tee, Warli sun and dancers" },
+  { src: "/images/products/vw-025-1.webp", alt: "White oversized tee, red deer and a flowering tree" },
+  { src: "/images/products/vw-024-1.webp", alt: "White oversized tee, sleeve border and tile patches" },
+  { src: "/images/products/vw-023-1.webp", alt: "White oversized tee, lotus crane" },
+  { src: "/images/products/vw-022-1.webp", alt: "White oversized tee, blue butterflies and a sunflower" },
   { src: "/images/products/vw-017-1.webp", alt: "Black oversized tee, Always Do Your Best" },
   { src: "/images/products/vw-019-1.webp", alt: "White oversized tee, She Is" },
   { src: "/images/products/vw-018-1.webp", alt: "Black oversized tee, Live in the Moment" },

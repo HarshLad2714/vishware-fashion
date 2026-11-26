@@ -58,6 +58,7 @@ export function orderText({ name, address, description, lines, total }) {
     pieces.join("\n\n"),
     "",
     `*Total: ${totalLabel}*`,
+    "Shipping charges extra. Final delivery charges will be confirmed on WhatsApp.",
     siteConfig.shippingNote,
   ].join("\n");
 }

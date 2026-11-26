@@ -31,6 +31,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link to="/about" className="hover:text-gold">Our story</Link></li>
             <li><Link to="/contact" className="hover:text-gold">Visit & contact</Link></li>
+            <li><Link to="/shipping" className="hover:text-gold">Shipping policy</Link></li>
             <li><Link to="/collection?sort=newest" className="hover:text-gold">New arrivals</Link></li>
             <li><Link to="/admin" className="hover:text-gold">Admin</Link></li>
           </ul>
