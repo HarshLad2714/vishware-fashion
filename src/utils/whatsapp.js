@@ -28,7 +28,7 @@ export function orderText({ name, address, description, lines, total }) {
   const pieces = lines.map((line, index) => {
     const unit = line.product.price;
     const detail = [line.size && `Size: ${line.size}`, line.color && `Color: ${line.color}`].filter(Boolean).join(" | ");
-    const money = unit == null ? "Price on request" : `${formatPrice(unit)} · ${formatPrice(unit * line.qty)}`;
+    const money = unit == null ? "Price on request" : formatPrice(unit * line.qty);
     return [
       `${index + 1}. *${line.product.name}* (${line.product.id})`,
       detail || null,
