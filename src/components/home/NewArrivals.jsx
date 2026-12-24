@@ -8,7 +8,7 @@ import { useOfferNow } from "../../utils/offerClock";
 export default function NewArrivals() {
   const sale = saleOf(599, useOfferNow());
   const text = sale.off
-    ? "15% off on 25 and 26 Dec 2026. Tees and hoodies, sizes S to XXL. The offer ends after 26 Dec."
+    ? "15% off on 25 Dec 2026 only. Tees and hoodies, sizes S to XXL. The offer ends after 24 hours."
     : "Oversized tees from ₹599 and hoodies at ₹999. Sizes S to XXL.";
   const newest = products
     .filter((product) => product.isNew)

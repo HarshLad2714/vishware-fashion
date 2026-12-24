@@ -59,7 +59,7 @@ export function orderText({ name, address, description, lines, total }) {
     pieces.join("\n\n"),
     "",
     `*Total: ${totalLabel}*`,
-    offerActive() ? "15% off applied. This offer is for 25 and 26 Dec 2026." : null,
+    offerActive() ? "15% off applied. This offer is only for 25 Dec 2026." : null,
     "Shipping charges extra. Final delivery charges will be confirmed on WhatsApp.",
     siteConfig.shippingNote,
   ]

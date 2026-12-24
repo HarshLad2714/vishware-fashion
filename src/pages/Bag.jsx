@@ -174,7 +174,7 @@ export default function Bag() {
               <p className="text-[11px] uppercase tracking-[0.2em] text-charcoal/60">Total</p>
               <div className="text-right">
                 <p className="font-serif text-3xl text-wine">{openPrice && total === 0 ? "On request" : formatPrice(total)}</p>
-                {offerOn ? <p className="mt-1 text-xs uppercase tracking-[0.12em] text-burgundy">15% off · 25 and 26 Dec 2026</p> : null}
+                {offerOn ? <p className="mt-1 text-xs uppercase tracking-[0.12em] text-burgundy">15% off · 25 Dec 2026 only</p> : null}
                 <p className="mt-1 text-xs text-charcoal/60">Shipping charges extra. Final delivery charges will be confirmed on WhatsApp.</p>
                 <p className="mt-1 text-xs text-charcoal/60">{siteConfig.shippingNote}</p>
                 {openPrice && total > 0 ? <p className="mt-1 text-xs text-charcoal/60">Plus pieces priced on request.</p> : null}
