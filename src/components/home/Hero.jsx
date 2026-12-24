@@ -6,6 +6,10 @@ import Button from "../common/Button";
 const lines = ["Silhouette", "tera signature", "hamara"];
 
 const slides = [
+  { src: "/images/products/vw-030-1.webp", alt: "Cream hoodie, Shoot Your Shot" },
+  { src: "/images/products/vw-029-1.webp", alt: "Black hoodie, Born to Make History" },
+  { src: "/images/products/vw-028-1.webp", alt: "Black hoodie, Everything Falls Into Place" },
+  { src: "/images/products/vw-027-1.webp", alt: "Cream hoodie, Untamed" },
   { src: "/images/products/vw-026-1.webp", alt: "Black oversized tee, Warli sun and dancers" },
   { src: "/images/products/vw-025-1.webp", alt: "White oversized tee, red deer and a flowering tree" },
   { src: "/images/products/vw-024-1.webp", alt: "White oversized tee, sleeve border and tile patches" },
@@ -42,7 +46,7 @@ export default function Hero() {
   const slide = slides[index];
 
   return (
-    <section className="relative min-h-[100svh] overflow-hidden bg-wine text-ivory" aria-roledescription="carousel" aria-label="Black and white oversized tees">
+    <section className="relative min-h-[100svh] overflow-hidden bg-wine text-ivory" aria-roledescription="carousel" aria-label="Oversized tees and hoodies">
       <AnimatePresence mode="sync">
         <motion.img
           key={slide.src}
@@ -78,7 +82,7 @@ export default function Hero() {
             Explore collection
           </Button>
           <a href="#new" className="text-[11px] uppercase tracking-[0.22em] text-ivory/80">
-            The tees
+            New pieces
           </a>
         </div>
         <div className="mt-8 flex items-center gap-4">

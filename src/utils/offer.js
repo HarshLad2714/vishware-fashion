@@ -1,5 +1,6 @@
-const OFFER_DAY = "2026-11-27";
-const OFFER_PERCENT = 10;
+const OFFER_START = "2026-12-25";
+const OFFER_END = "2026-12-26";
+const OFFER_PERCENT = 15;
 const TIMEZONE = "Asia/Kolkata";
 
 export function offerDateKey(date = new Date()) {
@@ -12,7 +13,8 @@ export function offerDateKey(date = new Date()) {
 }
 
 export function offerActive(date = new Date()) {
-  return offerDateKey(date) === OFFER_DAY;
+  const key = offerDateKey(date);
+  return key >= OFFER_START && key <= OFFER_END;
 }
 
 export function saleOf(listPrice, date = new Date()) {

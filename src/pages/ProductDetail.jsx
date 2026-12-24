@@ -130,7 +130,7 @@ export default function ProductDetail() {
             ) : null}
           </div>
           {off > 0 ? (
-            <p className="mt-2 text-xs uppercase tracking-[0.14em] text-burgundy">27 Nov 2026 only. The offer ends after 24 hours.</p>
+            <p className="mt-2 text-xs uppercase tracking-[0.14em] text-burgundy">15% off on 25 and 26 Dec 2026. The offer ends after 26 Dec.</p>
           ) : null}
           <p className="mt-2 max-w-md text-sm leading-relaxed text-charcoal/75">
             {siteConfig.shippingPoints.join(" ")}

@@ -11,7 +11,7 @@ export const siteConfig = {
   name: "Vishwear",
   tagline: "Silhouette tera signature hamara",
   description:
-    "Vishwear oversized printed tees in black and white. Choose a size, then order on WhatsApp.",
+    "Vishwear oversized printed tees and hoodies. Choose a size, then order on WhatsApp.",
   url: import.meta.env.VITE_SITE_URL || "https://vishwear-fashion.netlify.app",
   // Digits only, country code sathe, + vagar.
   whatsapp: "918160688508",

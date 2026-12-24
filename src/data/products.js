@@ -4,6 +4,104 @@
 
 export const products = [
   tee({
+    id: "vw-030",
+    name: "Shoot Your Shot Hoodie",
+    slug: "shoot-your-shot-hoodie",
+    createdAt: "2026-12-24",
+    price: 999,
+    fabric: "Cotton 320 GSM",
+    description:
+      "Cream hoodie in cotton 320 GSM. A small hoop and VISHWEAR mark sit on the chest. The back is a large hoop with Shoot Your Shot. Sizes S to XXL.",
+    colors: [
+      {
+        name: "Cream",
+        hex: "#EFE6D8",
+        images: [
+          "/images/products/vw-030-1.webp",
+          "/images/products/vw-030-2.webp",
+          "/images/products/vw-030-3.webp",
+          "/images/products/vw-030-4.webp",
+          "/images/products/vw-030-5.webp",
+        ],
+      },
+    ],
+  }),
+  tee({
+    id: "vw-029",
+    name: "Born to Make History Hoodie",
+    slug: "born-to-make-history-hoodie",
+    createdAt: "2026-12-23",
+    price: 999,
+    fabric: "Cotton 320 GSM",
+    description:
+      "Black hoodie in cotton 320 GSM. Three pattern squares sit above Born to Make History on the chest. The back reads Enjoy the little things. Sizes S to XXL.",
+    colors: [
+      {
+        name: "Black",
+        hex: "#161616",
+        images: [
+          "/images/products/vw-029-1.webp",
+          "/images/products/vw-029-2.webp",
+          "/images/products/vw-029-3.webp",
+          "/images/products/vw-029-4.webp",
+          "/images/products/vw-029-5.webp",
+          "/images/products/vw-029-6.webp",
+          "/images/products/vw-029-7.webp",
+        ],
+      },
+    ],
+  }),
+  tee({
+    id: "vw-028",
+    name: "Everything Falls Into Place Hoodie",
+    slug: "everything-falls-into-place-hoodie",
+    createdAt: "2026-12-22",
+    price: 999,
+    fabric: "Cotton 320 GSM",
+    description:
+      "Black hoodie in cotton 320 GSM. Puzzle pieces sit on the chest, and the pocket reads Everything Falls Into Place. The back has a large puzzle print with Keep trying, everything will click. Sizes S to XXL.",
+    colors: [
+      {
+        name: "Black",
+        hex: "#161616",
+        images: [
+          "/images/products/vw-028-1.webp",
+          "/images/products/vw-028-2.webp",
+          "/images/products/vw-028-3.webp",
+          "/images/products/vw-028-4.webp",
+          "/images/products/vw-028-5.webp",
+          "/images/products/vw-028-6.webp",
+          "/images/products/vw-028-7.webp",
+          "/images/products/vw-028-8.webp",
+        ],
+      },
+    ],
+  }),
+  tee({
+    id: "vw-027",
+    name: "Untamed Hoodie",
+    slug: "untamed-hoodie",
+    createdAt: "2026-12-21",
+    price: 999,
+    fabric: "Cotton 320 GSM",
+    description:
+      "Cream hoodie in cotton 320 GSM. UNTAMED is printed on the chest beside a leopard eye, with the line Sculpted from silver. Inspired by instinct. Claw marks sit on the pocket. The back is plain. Sizes S to XXL.",
+    colors: [
+      {
+        name: "Cream",
+        hex: "#EFE6D8",
+        images: [
+          "/images/products/vw-027-1.webp",
+          "/images/products/vw-027-2.webp",
+          "/images/products/vw-027-3.webp",
+          "/images/products/vw-027-4.webp",
+          "/images/products/vw-027-5.webp",
+          "/images/products/vw-027-6.webp",
+        ],
+      },
+    ],
+  }),
+  tee({
     id: "vw-026",
     name: "Warli Sun Tee",
     slug: "warli-sun-tee",
@@ -221,17 +319,17 @@ export const products = [
   }),
 ];
 
-function tee({ id, name, slug, createdAt, description, colors }) {
+function tee({ id, name, slug, createdAt, description, colors, price = 599, fabric = "Cotton jersey" }) {
   return {
     id,
     name,
     slug,
     category: "western-wear",
-    price: 599,
+    price,
     images: colors[0].images,
     sizes: ["S", "M", "L", "XL", "XXL"],
     colors,
-    fabric: "Cotton jersey",
+    fabric,
     description,
     care: "Machine wash cold. Dry in the shade.",
     tags: ["new", "casual"],
